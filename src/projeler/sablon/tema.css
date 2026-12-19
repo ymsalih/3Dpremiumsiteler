@@ -1,0 +1,40 @@
+/* Projenin renkleri ve yazı tipleri. Ortak düzen (açılış, duraklar, menü, düğmeler) src/cekirdek/temel.css içinde. */
+
+:root {
+  --renk-yazi: #13212e;     /* koyu metin, menü zemini */
+  --renk-acik: #f6f2ea;     /* sahne üstündeki açık metin */
+  --renk-vurgu: #f2a33a;    /* düğmeler */
+  --renk-ana: #1f4d6b;      /* düğme üzerine gelince */
+  --renk-zemin: #0f1a24;    /* sayfa zemini */
+  --golge: 15 26 36;        /* metin gölgesi (r g b) */
+  --golge-derin: 8 14 20;
+  --yazitipi-govde: 'Instrument Sans Variable', sans-serif;
+  --yazitipi-baslik: 'Big Shoulders Variable', sans-serif;
+  /* 3D yüklenene kadar görünen arka plan: gökyüzüne yakın tutulursa geçiş fark edilmez */
+  --sahne-arka: linear-gradient(#a9c3d6, #e9d7bd 70%, #9b8f7c);
+}
+
+/* Açılış başlığı açık gökyüzü üstünde koyu dursun */
+.acilis h1 { color: var(--renk-yazi); }
+
+/* İletişim bölümü */
+.iletisim { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: clamp(4rem, 12vh, 8rem) clamp(1.25rem, 4vw, 4rem); background: var(--renk-zemin); color: var(--renk-acik); }
+.iletisim h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
+.iletisim header p { margin-top: 1rem; max-width: 26rem; font-size: 1.2rem; line-height: 1.5; }
+.iletisim form { display: grid; gap: 1.1rem; }
+.iletisim label { display: grid; gap: 0.4rem; font-weight: 600; }
+.iletisim input, .iletisim textarea { padding: 0.8rem 0.9rem; border-radius: 4px; border: 2px solid rgb(255 255 255 / 0.2); background: rgb(255 255 255 / 0.06); color: inherit; font: inherit; font-weight: 400; }
+.iletisim input:focus, .iletisim textarea:focus { border-color: var(--renk-vurgu); outline: none; }
+.iletisim [aria-invalid='true'] { border-color: #ff9b85; }
+.iletisim .hata { color: #ffb59c; font-size: 0.95rem; }
+.iletisim form .dugme { justify-self: start; }
+.sonuc { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.sonuc:focus { outline: none; }
+.sonuc h3 { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+
+.altbilgi { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; padding: 2rem clamp(1.25rem, 4vw, 4rem) 3rem; background: var(--renk-zemin); color: rgb(246 242 234 / 0.75); border-top: 1px solid rgb(255 255 255 / 0.1); }
+.altbilgi a { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--renk-acik); text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .iletisim { grid-template-columns: 1fr; }
+}

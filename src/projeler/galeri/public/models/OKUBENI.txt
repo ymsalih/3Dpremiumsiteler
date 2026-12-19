@@ -1,0 +1,9 @@
+Bu klasördeki dosyalar ÜRETİLİR, elle düzenleme.
+
+bina, platform, lift                     : modeller/*.mjs (Sculta) → npm run model
+arac-1 … arac-5 (+ -uzak)                  : kaynak/glb/arac-N.glb (Blender çıktısı) → npm run model
+                                             meshopt + quantize, dokular KTX2 (renk ETC1S, normal UASTC)
+
+Bir aracı değiştirmek için: kaynak/arac-N.blend'i Blender'da düzenle, kaynak/glb/arac-N.glb olarak dışa aktar
+(modeller/blender/OKUBENI.md'deki adlarla), sonra npm run model.
+KTX2 için toktx gerekir (KTX-Software). Bulunamazsa dokular WebP olur.

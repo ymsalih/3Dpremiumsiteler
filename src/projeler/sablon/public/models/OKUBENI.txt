@@ -1,0 +1,1 @@
+Blender'dan dışa aktardığın .glb modelleri buraya koy. Sitede /models/<ad>.glb adresinden yüklenir.

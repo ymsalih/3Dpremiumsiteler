@@ -1,0 +1,8 @@
+node_modules
+dist
+*.zip
+.env*
+*.log
+.claude
+src/projeler/*/kaynak/**
+!src/projeler/*/kaynak/lisanslar.txt

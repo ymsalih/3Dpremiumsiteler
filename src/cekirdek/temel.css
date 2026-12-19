@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/*
+  İskeletin ortak görünümü. Renkler ve yazı tipleri projenin tema.css dosyasındaki değişkenlerden gelir:
+    --renk-yazi    koyu metin          --renk-acik   açık metin (sahne üstü)
+    --renk-vurgu   düğme / vurgu       --renk-ana    ikincil marka rengi
+    --renk-zemin   sayfa zemini        --golge       metin gölgesi rengi (r g b)
+    --yazitipi-govde, --yazitipi-baslik  --sahne-arka  3D yüklenene kadar görünen arka plan
+*/
+
+/* Tailwind sınıflarında da kullanılabilsin: bg-vurgu, text-acik, font-baslik ... */
+@theme inline {
+  --font-sans: var(--yazitipi-govde);
+  --font-baslik: var(--yazitipi-baslik);
+  --color-yazi: var(--renk-yazi);
+  --color-acik: var(--renk-acik);
+  --color-vurgu: var(--renk-vurgu);
+  --color-ana: var(--renk-ana);
+  --color-zemin: var(--renk-zemin);
+}
+
+:root {
+  --renk-yazi: #1a1a1a;
+  --renk-acik: #fafafa;
+  --renk-vurgu: #f2a33a;
+  --renk-ana: #1f4d6b;
+  --renk-zemin: #111111;
+  --golge: 0 0 0;
+  --golge-derin: 0 0 0;
+  --yazitipi-govde: system-ui, sans-serif;
+  --yazitipi-baslik: system-ui, sans-serif;
+  --font-baslik: var(--yazitipi-baslik);
+  --sahne-arka: linear-gradient(#c9d6e0, #8aa3b5);
+}
+
+@layer base {
+  html { background: var(--renk-zemin); color: var(--renk-yazi); scrollbar-color: var(--renk-vurgu) var(--renk-zemin); }
+  body { font-family: var(--yazitipi-govde); overflow-x: clip; }
+  ::selection { background: var(--renk-vurgu); color: var(--renk-yazi); }
+  :focus-visible { outline: 3px solid var(--renk-acik); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-baslik); font-weight: 900; text-transform: uppercase; line-height: 0.95; text-wrap: balance; }
+}
+
+/* Yazıların arkasındaki gölgeler telefonda sayfayı yana taşırmasın */
+main { overflow-x: clip; }
+
+/* 3D yüklenene kadar --sahne-arka görünür, sahne üstüne belirir */
+.sahne { position: fixed; inset: 0; height: 100lvh; background: var(--sahne-arka); }
+.sahne canvas { opacity: 0; transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.sahne[data-hazir='true'] canvas { opacity: 1; }
+/* WebGL desteklemeyen veya bağlamı kesilen eski cihazlar için yedek showroom kapağı */
+.sahne-yedek { position: absolute; inset: 0; overflow: hidden; background: var(--sahne-arka); }
+.sahne-yedek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sahne-yedek-dugme { position: fixed; z-index: 6; right: clamp(1.25rem, 4vw, 4rem); bottom: clamp(1.25rem, 4vh, 2.5rem); padding: 0.7rem 1.1rem; border-radius: 6px; border: 1px solid rgb(255 255 255 / 0.24); background: rgb(10 12 18 / 0.85); color: var(--renk-acik); font-weight: 600; cursor: pointer; backdrop-filter: blur(8px); }
+.sahne-yedek-dugme:hover { border-color: var(--renk-vurgu); }
+/* Sol alttaki yazıların okunması için hafif karartma */
+.sahne::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 60% 48% at 0% 100%, rgb(var(--golge) / 0.85), transparent); }
+
+/* Açılış */
+.acilis { height: 100svh; padding: clamp(2.5rem, 8vh, 5rem) clamp(1.25rem, 4vw, 4rem) clamp(2rem, 7vh, 4.5rem); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+.acilis h1 { line-height: 0.86; font-size: clamp(4rem, 12vw, 11rem); }
+.acilis-alt { color: var(--renk-acik); }
+.acilis-alt p { max-width: 24rem; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; font-weight: 500; text-wrap: balance; }
+
+/* Düğmeler */
+.dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; }
+.dugme { cursor: pointer; text-shadow: none; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.4rem; border-radius: 4px; background: var(--renk-vurgu); color: var(--renk-yazi); font-weight: 700; transition: background-color 0.2s; }
+.dugme:hover { background: var(--renk-acik); }
+.dugme.koyu { background: var(--renk-yazi); color: var(--renk-acik); }
+.dugme.koyu:hover { background: var(--renk-ana); }
+.dugme svg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.dugme[data-ikon='asagi']:hover svg { transform: translateY(3px); }
+.dugme[data-ikon='yukari']:hover svg { transform: translateY(-3px); }
+.dugme[data-ikon='sag']:hover svg { transform: translateX(3px); }
+.hareket { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.95rem 0.75rem; border-radius: 4px; color: var(--renk-acik); font-weight: 600; cursor: pointer; text-shadow: 0 1px 12px rgb(var(--golge) / 0.8); }
+.hareket:hover { background: rgb(var(--golge) / 0.45); }
+
+/* "metin" ve "son" bölümleri: yazı ekranın sol altında durur */
+.metin-bolum { padding-inline: clamp(1.25rem, 4vw, 4rem); display: flex; align-items: flex-end; }
+.metin-kutu { width: min(26rem, 100%); padding-bottom: clamp(2.5rem, 14vh, 9rem); color: var(--renk-acik); text-shadow: 0 1px 18px rgb(var(--golge) / 0.7); }
+.metin-bolum h2, .durak h2, .son h2 { font-size: clamp(3.2rem, 6vw, 5.5rem); }
+.metin-bolum p, .durak p, .son p { margin-top: 1rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.5; font-weight: 500; }
+.metin-bolum .kaynak { font-size: 1rem; }
+
+/* "duraklar" bölümü: yazılar kaydırdıkça belirip kaybolur */
+.durak { position: absolute; left: clamp(1.25rem, 4vw, 4rem); width: min(34rem, calc(100% - 2.5rem)); color: var(--renk-acik); text-shadow: 0 1px 18px rgb(var(--golge-derin) / 0.9); }
+.durak p { max-width: 24rem; }
+/* Açık renkli arka planın üstünde yazının okunması için yumuşak gölge */
+.durak::before { content: ''; position: absolute; z-index: -1; inset: -6rem -8rem -6rem -10rem; background: radial-gradient(closest-side, rgb(var(--golge-derin) / 0.72), rgb(var(--golge-derin) / 0.45) 50%, transparent); }
+.durak.gunduz::before { inset: -5rem -6rem -7rem -10rem; background: radial-gradient(closest-side, rgb(var(--golge) / 0.78), rgb(var(--golge) / 0.5) 50%, transparent); }
+.durak.gunduz, .son { text-shadow: 0 1px 18px rgb(var(--golge) / 0.75); }
+.son { position: relative; width: min(30rem, 100%); padding-bottom: clamp(1.75rem, 6vh, 4rem); color: var(--renk-acik); }
+.son .kaynak { margin-top: 1.75rem; }
+
+/* Sağ üstte kaydırmaya bağlı gösterge (ör. derinlik) */
+.gosterge { position: fixed; z-index: 1; top: clamp(5.5rem, 12vh, 7rem); right: clamp(1.25rem, 4vw, 4rem); text-align: right; opacity: 0; color: var(--renk-acik); font-size: clamp(1.05rem, 1.3vw, 1.25rem); font-weight: 500; text-shadow: 0 1px 18px rgb(var(--golge-derin) / 0.9); pointer-events: none; }
+.gosterge-sayi { font-family: var(--font-baslik); font-weight: 900; font-size: clamp(2.9rem, 6.6vw, 6.5rem); line-height: 0.95; font-variant-numeric: tabular-nums; }
+
+/* Menü ve bölümler arası geçiş perdesi */
+.menu { position: fixed; z-index: 5; top: clamp(0.75rem, 2.5vh, 1.5rem); right: clamp(1.25rem, 4vw, 4rem); display: flex; align-items: center; gap: 0.25rem; padding: 0.3rem; border-radius: 6px; background: var(--renk-yazi); color: var(--renk-acik); font-weight: 600; }
+.menu a { padding: 0.6rem 0.95rem; border-radius: 4px; transition: background-color 0.2s, color 0.2s; }
+.menu a:hover { background: var(--renk-ana); }
+.menu .menu-vurgu { background: var(--renk-vurgu); color: var(--renk-yazi); }
+.menu .menu-vurgu:hover { background: var(--renk-acik); }
+.perde { position: fixed; z-index: 4; inset: 0; background: var(--renk-zemin); opacity: 0; visibility: hidden; }
+
+/* Yolculuktan sonraki bölümler (proje kendi görünümünü verir) */
+.sonrasi { position: relative; isolation: isolate; }
+
+/* Geliştirme: durak kaydedici açıkken tıklamalar sahneye gitsin */
+.durak-modu main { pointer-events: none; }
+
+@media (max-width: 767px) {
+  .acilis { padding-top: 5.25rem; padding-bottom: 1.25rem; }
+  .acilis h1 { font-size: min(25vw, 8.5rem); }
+  .acilis .hareket { padding: 0.5rem 0; }
+  .acilis .dugmeler { margin-top: 1.1rem; row-gap: 0.4rem; }
+  .menu a { padding-inline: 0.8rem; }
+  .sahne::after { inset: 50% 0 0; background: linear-gradient(to top, rgb(var(--golge) / 0.85) 15%, transparent 80%); }
+}

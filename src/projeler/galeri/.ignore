@@ -1,0 +1,3 @@
+# Tailwind ve benzeri tarayıcılar bu büyük ikili klasörleri okumasın (Vite geliştirme sunucusu bellek yetmeyip çöküyordu)
+kaynak/
+docs/

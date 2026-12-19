@@ -1,0 +1,60 @@
+/* Raman Petrol'ün renkleri, yazı tipleri ve yalnızca bu projeye ait görünümler.
+   Ortak düzen (açılış, duraklar, menü, düğmeler) src/cekirdek/temel.css içinde. */
+
+:root {
+  /* Petrolün kendi renk adları (sirket/*.css bunları kullanır) */
+  --color-ink: #20150e;
+  --color-krem: #fff2d9;
+  --color-kehribar: #f2a33a;
+  --color-petrol: #0b4a4d;
+  --color-toprak: #2a1509;
+  --color-kum: #f0d9ae;
+
+  /* Çekirdeğin beklediği değişkenler */
+  --renk-yazi: var(--color-ink);
+  --renk-acik: var(--color-krem);
+  --renk-vurgu: var(--color-kehribar);
+  --renk-ana: var(--color-petrol);
+  --renk-zemin: var(--color-toprak);
+  --golge: 42 21 9;
+  --golge-derin: 14 8 4;
+  --yazitipi-govde: 'Instrument Sans Variable', sans-serif;
+  --yazitipi-baslik: 'Big Shoulders Variable', sans-serif;
+  /* 3D yüklenene kadar gökyüzünün renkleri görünür */
+  --sahne-arka: linear-gradient(#b9b6ae, #ecd09a 48%, #c08a52 60%, #6d4526);
+}
+
+/* Derinlik göstergesinin gölgesi biraz daha koyu */
+.gosterge, .durak:not(.gunduz) { text-shadow: 0 1px 18px rgb(12 7 4 / 0.9); }
+
+/* Kolonun katlarını gösteren 3D'ye bağlı etiketler */
+.etiket { position: relative; transform: translate(clamp(2.2rem, 5vw, 5.5rem), -50%); padding: 0.4rem 0.75rem; border-radius: 3px; background: var(--color-ink); color: var(--color-krem); font-size: clamp(0.95rem, 1.2vw, 1.15rem); font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; }
+.etiket::before { content: ''; position: absolute; right: 100%; top: 50%; width: clamp(2.2rem, 5vw, 5.5rem); height: 2px; background: var(--color-ink); }
+
+/* Kapanışın arkasında ekranın solundan gelen yumuşak karartma */
+#dagitim { position: relative; }
+#dagitim::before { opacity: var(--ort, 1); content: ''; position: absolute; inset: auto 0 -45svh; height: 145svh; pointer-events: none; background: linear-gradient(to right, rgb(42 21 9 / 0.85), rgb(42 21 9 / 0.62) 24%, transparent 44%); mask-image: linear-gradient(to top, transparent 2%, #000 31%, #000 54%, transparent 74%); }
+
+/* Yolculuk bittikten sonra gelen şirket bölümleri */
+.sirket { position: relative; isolation: isolate; color: var(--color-krem); }
+.sirket section:focus { outline: none; }
+.sirket p { line-height: 1.6; text-wrap: pretty; }
+.sirket .hata { display: block; color: #ffb59c; font-family: var(--yazitipi-govde); font-size: 0.95rem; font-weight: 600; line-height: 1.4; letter-spacing: 0; }
+.sirket input, .sirket textarea, .sirket select { color: inherit; caret-color: var(--color-kehribar); }
+.sonuc { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+.sonuc:focus { outline: none; }
+.sonuc h3 { font-size: clamp(2.6rem, 5vw, 4.6rem); overflow-wrap: anywhere; }
+.sonuc p { max-width: 36rem; font-size: 1.15rem; }
+
+.alt { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem 3rem; padding: 3rem clamp(1.25rem, 4vw, 4rem) 5rem; background: var(--color-toprak); color: var(--color-krem); }
+.alt a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.alt-ad { font-family: var(--font-baslik); font-weight: 900; font-size: 2rem; text-transform: uppercase; }
+.alt p:not(.alt-ad) { max-width: 46rem; font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .alt { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 767px) {
+  #dagitim::before { background: rgb(42 21 9 / 0.78); mask-image: linear-gradient(to top, transparent 2%, #000 31%, #000 58%, transparent 84%); }
+}

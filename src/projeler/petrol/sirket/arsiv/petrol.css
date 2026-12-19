@@ -1,0 +1,59 @@
+.yon-petrol { --kenar: clamp(1.25rem, 4vw, 4rem); }
+.p-yuzey { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; pointer-events: none; }
+.yon-petrol section { position: relative; padding-inline: var(--kenar); }
+.yon-petrol h2 { font-size: clamp(3.2rem, 8vw, 8rem); }
+
+.p-ad { padding-top: 38svh; padding-bottom: 24svh; }
+.p-ad h2 { font-size: clamp(4.5rem, 18.5vw, 22rem); line-height: 0.8; letter-spacing: -0.015em; }
+.p-ad h2 span { display: block; }
+.p-ad h2 span:nth-child(1) { font-size: 0.42em; line-height: 1; }
+.p-ad h2 span:nth-child(2) { margin-left: 16vw; }
+.p-ad h2 span:nth-child(3) { font-size: 0.8em; margin-top: 0.2em; }
+.p-ad > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; margin: 5rem 0 0 auto; width: min(62rem, 72%); }
+.p-ad p { font-size: clamp(1.1rem, 1.5vw, 1.45rem); }
+
+.p-amac { display: grid; gap: 14svh; padding-block: 12svh 26svh; }
+.p-amac > div { max-width: 58rem; }
+.p-amac > div + div { margin-left: auto; width: min(58rem, 70%); }
+.p-amac h2 { font-size: clamp(2.2rem, 3.6vw, 3.6rem); color: var(--color-kehribar); }
+.p-amac p { margin-top: 1.25rem; font-size: clamp(1.6rem, 3.4vw, 3.3rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; }
+
+.p-liste { position: relative; margin-top: 8svh; }
+.p-liste ol { display: grid; gap: 11svh; }
+.p-liste li { position: relative; width: fit-content; max-width: 62%; }
+.p-liste .sag { margin-left: auto; }
+.p-liste strong { display: block; width: fit-content; font-family: var(--font-baslik); font-weight: 900; font-size: clamp(5.5rem, 17vw, 18rem); line-height: 0.78; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.p-liste li div { margin-top: 1.75rem; max-width: 27rem; }
+.p-liste h3 { font-size: clamp(1.7rem, 2.5vw, 2.5rem); color: var(--color-kehribar); }
+.p-liste p { margin-top: 0.6rem; font-size: clamp(1.1rem, 1.3vw, 1.25rem); }
+.p-akinti { position: absolute; inset: 0; overflow: visible; z-index: -1; pointer-events: none; }
+.p-akinti path { fill: none; stroke-linecap: round; }
+.p-akinti-golge { stroke: rgb(242 163 58 / 0.14); stroke-width: 3; }
+.p-akinti-cizgi { stroke: var(--color-kehribar); stroke-width: 14; }
+.p-akinti-isik { stroke: #ffe2ae; stroke-width: 4; transform: translate(-3px, -1px); }
+.p-akinti-cizgi, .p-akinti-isik { stroke-dasharray: 1 1.2; stroke-dashoffset: calc(1 - var(--ak, 0)); }
+
+.p-form { padding-block: 34svh 20svh; }
+.p-cumle { margin-top: 3.5rem; max-width: 80rem; font-size: clamp(1.55rem, 3.3vw, 3.2rem); line-height: 1.75; font-weight: 500; letter-spacing: -0.01em; }
+.p-bosluk { display: inline-block; vertical-align: baseline; max-width: 100%; }
+.p-bosluk :is(input, select) { field-sizing: content; min-width: 4ch; max-width: 100%; padding: 0 0.12em; line-height: 1.35; border-bottom: 3px solid var(--color-kehribar); background: none; color: var(--color-kehribar); font-weight: 700; outline: none; border-radius: 0; }
+.p-bosluk select { cursor: pointer; }
+.p-bosluk option { background: var(--color-ink); color: var(--color-krem); font-size: 1rem; }
+.p-bosluk input::placeholder { color: rgb(255 226 178 / 0.72); font-weight: 500; opacity: 1; }
+.p-bosluk :is(input, select):is(:hover, :focus) { border-color: var(--color-krem); background: rgb(255 242 217 / 0.1); }
+.p-bosluk :focus-visible { box-shadow: 0 3px 0 var(--color-krem); }
+.p-bosluk [aria-invalid='true'] { border-color: #ffb59c; }
+.p-gonder { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 3rem; font-size: 1rem; line-height: 1.5; letter-spacing: 0; }
+
+@media (max-width: 820px) {
+  .p-ad h2 { font-size: 27vw; }
+  .p-ad h2 span:nth-child(2) { margin-left: 0; }
+  .p-ad h2 span:nth-child(3) { font-size: 0.76em; }
+  .p-ad > div { grid-template-columns: 1fr; width: 100%; margin-top: 2.5rem; }
+  .p-amac > div + div { width: auto; margin-left: 12vw; }
+  .p-liste li, .p-liste .sag { max-width: none; margin-left: 3rem; }
+  .p-liste strong { font-size: 25vw; }
+  .p-akinti-cizgi { stroke-width: 9; }
+  .p-cumle { line-height: 1.9; }
+}
+@supports not (field-sizing: content) { .p-bosluk input { width: 11ch; } .p-bosluk .uzun { width: 16ch; } }

@@ -1,0 +1,2 @@
+Stoktaki araçların fotoğraflarını buraya koy (ör. arac-1.webp). Yollar araclar.js'teki foto alanında.
+Önerilen boyut: 1440x600, webp. Dosya yoksa kartta aracın rengiyle bir taslak çizim görünür.
